@@ -15,6 +15,7 @@ import pytest
 from phoenix.client.exceptions import PhoenixException
 from phoenix.client.utils.executors import (
     AsyncExecutor,
+    ConcurrencyController,
     ExecutionStatus,
     SyncExecutor,
     get_executor_on_sync_context,
@@ -776,3 +777,24 @@ async def test_async_executor_cancel_during_timeout_cleanup_starts_no_new_genera
         await execution
 
     assert started_payloads == [1]
+
+
+def test_concurrency_controller_backs_off_promptly_after_long_healthy_period(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    current_time = [0.0]
+    monkeypatch.setattr("phoenix.client.utils.executors.time.time", lambda: current_time[0])
+    controller = ConcurrencyController(
+        max_concurrency=10,
+        initial_target=1,
+        window_seconds=5,
+    )
+
+    for _ in range(600):
+        current_time[0] += 1
+        controller.record_success(latency_seconds=0.1)
+    assert controller.target_concurrency == 10
+
+    current_time[0] += 5
+    controller.record_timeout()
+    assert controller.target_concurrency == 5

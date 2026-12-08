@@ -144,6 +144,7 @@ class ConcurrencyController:
             self._target_concurrency *= self._decrease_ratio
         else:
             self._target_concurrency += self._increase_step
+        self._target_concurrency = min(self._target_concurrency, float(self._max_concurrency))
         self._window_started_at = now
         self._success_count = 0
         self._timeout_count = 0

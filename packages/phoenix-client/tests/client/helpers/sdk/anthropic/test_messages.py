@@ -1,5 +1,7 @@
 from typing import Any
 
+import pytest
+
 from phoenix.client.helpers.sdk.anthropic.messages import (
     create_prompt_version_from_anthropic,
     to_chat_messages_and_kwargs,
@@ -114,3 +116,39 @@ def test_create_prompt_version_from_anthropic_omits_empty_tools() -> None:
     _, kwargs = to_chat_messages_and_kwargs(prompt_version)
     assert "tools" not in kwargs
     assert "tool_choice" not in kwargs
+
+
+@pytest.mark.parametrize(
+    "provider,parameter",
+    [
+        ("openai", "stop"),
+        ("azure_openai", "stop"),
+        ("deepseek", "stop"),
+        ("xai", "stop"),
+        ("ollama", "stop"),
+        ("cerebras", "stop"),
+        ("fireworks", "stop"),
+        ("groq", "stop"),
+        ("moonshot", "stop"),
+        ("perplexity", "stop"),
+        ("together", "stop"),
+        ("zai", "stop"),
+        ("meta", "stop"),
+        ("google", "stop_sequences"),
+        ("aws", "stop_sequences"),
+        ("anthropic", "stop_sequences"),
+    ],
+)
+def test_to_chat_messages_and_kwargs_keeps_stop_sequences(provider: str, parameter: str) -> None:
+    prompt_version: Any = {
+        "model_provider": "ANTHROPIC",
+        "model_name": "claude-sonnet-4-5",
+        "template": {"type": "chat", "messages": [{"role": "user", "content": "hi"}]},
+        "template_type": "CHAT",
+        "template_format": "NONE",
+        "invocation_parameters": {"type": provider, provider: {parameter: ["END", "###"]}},
+    }
+
+    _, kwargs = to_chat_messages_and_kwargs(prompt_version)
+
+    assert kwargs.get("stop_sequences") == ["END", "###"]

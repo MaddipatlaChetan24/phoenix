@@ -309,6 +309,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = openai_params["temperature"]
             if "top_p" in openai_params:
                 sampling["top_p"] = openai_params["top_p"]
+            if "stop" in openai_params:
+                ans["stop_sequences"] = list(openai_params["stop"])
         elif obj["type"] == "azure_openai":
             azure_params: v1.PromptAzureOpenAIInvocationParametersContent
             azure_params = obj["azure_openai"]
@@ -318,6 +320,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = azure_params["temperature"]
             if "top_p" in azure_params:
                 sampling["top_p"] = azure_params["top_p"]
+            if "stop" in azure_params:
+                ans["stop_sequences"] = list(azure_params["stop"])
         elif obj["type"] == "google":
             google_params: v1.PromptGoogleInvocationParametersContent
             google_params = obj["google"]
@@ -327,6 +331,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = google_params["temperature"]
             if "top_p" in google_params:
                 sampling["top_p"] = google_params["top_p"]
+            if "stop_sequences" in google_params:
+                ans["stop_sequences"] = list(google_params["stop_sequences"])
         elif obj["type"] == "aws":
             aws_params: v1.PromptAwsInvocationParametersContent
             aws_params = obj["aws"]
@@ -347,6 +353,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = deepseek_params["temperature"]
             if "top_p" in deepseek_params:
                 sampling["top_p"] = deepseek_params["top_p"]
+            if "stop" in deepseek_params:
+                ans["stop_sequences"] = list(deepseek_params["stop"])
         elif obj["type"] == "xai":
             xai_params: v1.PromptXAIInvocationParametersContent
             xai_params = obj["xai"]
@@ -356,6 +364,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = xai_params["temperature"]
             if "top_p" in xai_params:
                 sampling["top_p"] = xai_params["top_p"]
+            if "stop" in xai_params:
+                ans["stop_sequences"] = list(xai_params["stop"])
         elif obj["type"] == "ollama":
             ollama_params: v1.PromptOllamaInvocationParametersContent
             ollama_params = obj["ollama"]
@@ -365,6 +375,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = ollama_params["temperature"]
             if "top_p" in ollama_params:
                 sampling["top_p"] = ollama_params["top_p"]
+            if "stop" in ollama_params:
+                ans["stop_sequences"] = list(ollama_params["stop"])
         elif obj["type"] == "cerebras":
             cerebras_params: v1.PromptCerebrasInvocationParametersContent
             cerebras_params = obj["cerebras"]
@@ -374,6 +386,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = cerebras_params["temperature"]
             if "top_p" in cerebras_params:
                 sampling["top_p"] = cerebras_params["top_p"]
+            if "stop" in cerebras_params:
+                ans["stop_sequences"] = list(cerebras_params["stop"])
         elif obj["type"] == "fireworks":
             fireworks_params: v1.PromptFireworksInvocationParametersContent
             fireworks_params = obj["fireworks"]
@@ -383,6 +397,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = fireworks_params["temperature"]
             if "top_p" in fireworks_params:
                 sampling["top_p"] = fireworks_params["top_p"]
+            if "stop" in fireworks_params:
+                ans["stop_sequences"] = list(fireworks_params["stop"])
         elif obj["type"] == "groq":
             groq_params: v1.PromptGroqInvocationParametersContent
             groq_params = obj["groq"]
@@ -392,6 +408,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = groq_params["temperature"]
             if "top_p" in groq_params:
                 sampling["top_p"] = groq_params["top_p"]
+            if "stop" in groq_params:
+                ans["stop_sequences"] = list(groq_params["stop"])
         elif obj["type"] == "moonshot":
             moonshot_params: v1.PromptMoonshotInvocationParametersContent
             moonshot_params = obj["moonshot"]
@@ -401,6 +419,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = moonshot_params["temperature"]
             if "top_p" in moonshot_params:
                 sampling["top_p"] = moonshot_params["top_p"]
+            if "stop" in moonshot_params:
+                ans["stop_sequences"] = list(moonshot_params["stop"])
         elif obj["type"] == "perplexity":
             perplexity_params: v1.PromptPerplexityInvocationParametersContent
             perplexity_params = obj["perplexity"]
@@ -410,6 +430,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = perplexity_params["temperature"]
             if "top_p" in perplexity_params:
                 sampling["top_p"] = perplexity_params["top_p"]
+            if "stop" in perplexity_params:
+                ans["stop_sequences"] = list(perplexity_params["stop"])
         elif obj["type"] == "together":
             together_params: v1.PromptTogetherInvocationParametersContent
             together_params = obj["together"]
@@ -419,6 +441,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = together_params["temperature"]
             if "top_p" in together_params:
                 sampling["top_p"] = together_params["top_p"]
+            if "stop" in together_params:
+                ans["stop_sequences"] = list(together_params["stop"])
         elif obj["type"] == "zai":
             zai_params: v1.PromptZAIInvocationParametersContent
             zai_params = obj["zai"]
@@ -428,6 +452,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = zai_params["temperature"]
             if "top_p" in zai_params:
                 sampling["top_p"] = zai_params["top_p"]
+            if "stop" in zai_params:
+                ans["stop_sequences"] = list(zai_params["stop"])
         elif obj["type"] == "meta":
             meta_params: v1.PromptMetaInvocationParametersContent
             meta_params = obj["meta"]
@@ -437,6 +463,8 @@ class _InvocationParametersConversion:
                 sampling["temperature"] = meta_params["temperature"]
             if "top_p" in meta_params:
                 sampling["top_p"] = meta_params["top_p"]
+            if "stop" in meta_params:
+                ans["stop_sequences"] = list(meta_params["stop"])
         elif TYPE_CHECKING:
             assert_never(obj["type"])
         if sampling:
